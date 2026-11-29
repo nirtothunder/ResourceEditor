@@ -1,0 +1,1072 @@
+# generated from the original game materials; P = property, S = sampler
+
+[SHADER 2d/2d]
+P|(TEXTURED) && (CLAMP)|float2|maxUV||
+S|(TEXTURED)|sampler2D|tex|
+
+[SHADER 2d/composit]
+P|(CLAMP)|float2|maskMaxUV||
+P|(CLAMP)|float2|detailMaxUV||
+P|(CLAMP)|float2|gradientMaxUV||
+P|(CLAMP)|float2|contourMaxUV||
+
+[SHADER 2d/df]
+P||float|smoothing||
+
+[SHADER DebugDraw/depth]
+S||sampler2D|image|
+
+[SHADER DebugDraw/heat]
+S||sampler2D|image|
+S||sampler2D|heatColorLUT|
+
+[SHADER DebugDraw/normals]
+S||sampler2D|image|
+
+[SHADER Default/additive-light]
+P|(PARTICLE_DEBUG_SHOW_ALPHA)|float|particleAlphaThreshold|0.2f|
+P|(PARTICLE_DEBUG_SHOW_ALPHA)|float4|particleDebugShowAlphaColor|float4(0.0f, 0.0f, 1.0f, 0.4f)|
+
+[SHADER Default/deferred-decal]
+P|(FLATCOLOR)|float4|flatColor|float4(1, 1, 1, 1)|
+P|(BLEND_WITH_CONST_ALPHA)|float|flatAlpha|1.0|
+P|(ALPHATEST)|float|alphatestThreshold|0.0|
+P|(DECAL_VERTICAL_FADE)|float|invDecalVerticalFadeWidth|0.0|
+P|(GLOBAL_TINT)|float3|globalFlatColor|float3(0.5, 0.5, 0.5)|
+P|(DECAL_UV_SCROLL == UV_SCROLL_ON)|float2|decalUvScrollSpeed|float2(0.0, 0.0)|
+P|(DEFERRED_DECAL_LIT) && (NORMALIZED_BLINN_PHONG) && (VIEW_SPECULAR) && (DECAL_IMAGE_LAYOUT == DECAL_IMG_RGBA)|float|inGlossiness|0.2|
+P|(DEFERRED_DECAL_LIT) && (NORMALIZED_BLINN_PHONG)|float|inSpecularity|1.0|
+P|(DEFERRED_DECAL_LIT) && (NORMALIZED_BLINN_PHONG)|float3|metalFresnelReflectance|float3(0.5, 0.5, 0.5)|
+P|(DEFERRED_DECAL_LIT) && (DEFERRED_DECAL_PBR)|float|metalness|float(0.1)|
+P|(DEFERRED_DECAL_LIT) && (DEFERRED_DECAL_PBR) && (DECAL_IMAGE_LAYOUT == DECAL_IMG_RGBA)|float|decalRoughness|float(0.1)|
+P|(DEFERRED_DECAL_LIT) && (DECAL_IMAGE_LAYOUT_CHRA || DECAL_IMAGE_LAYOUT_CNAN)|float|normalIntensity|float(1)|
+P|(DEFERRED_DECAL_LIT) && (DECAL_IMAGE_LAYOUT_CHRA)|float|heightNormalSmoothing|float(1)|
+P|(ENVIRONMENT_MAPPING)|float3|cubemapIntensity|float3(1.0, 1.0, 1.0)|
+P|(DECAL_IMAGE_LAYOUT_CHRA)|float2|heightTextureResolution||
+S|(DECAL_IMAGE_LAYOUT == DECAL_IMG_RGBA)|sampler2D|albedo|
+S|((!(DECAL_IMAGE_LAYOUT == DECAL_IMG_RGBA)) && (DECAL_IMAGE_LAYOUT_CHRA || DECAL_IMAGE_LAYOUT_CNAN))|sampler2D|paramMap|
+S|(ENVIRONMENT_MAPPING)|samplerCUBE|cubemap|
+
+[SHADER Default/flora]
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_LAYING) && (FLORA_PBR_LIGHTING)|float3|floraLayingPbrColorFactor||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_LAYING) && !(FLORA_PBR_LIGHTING)|float3|floraLayingColorFactor||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_PBR_LIGHTING) && (GLOBAL_PBR_TINT)|float3|floraBaseColorPbrTint|float3(0.5, 0.5, 0.5)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_PBR_LIGHTING) && (GLOBAL_PBR_TINT)|float|floraRoughnessPbrTint|0.5|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && !(FLORA_PBR_LIGHTING) && (GLOBAL_TINT)|float3|globalFlatColor|float3(0.5, 0.5, 0.5)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && !(FLORA_PBR_LIGHTING) && (GLOBAL_TINT)|float3|floraLightmapAdjustment|float3(0.0, 1.0, 1.0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_BEAUTIFUL_WIND_ANIMATION)|float4|glareColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_BEAUTIFUL_WIND_ANIMATION)|float4|glareColorAgainstWind|float4(1.0, 1.0, 1.0, 1.0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_BEAUTIFUL_WIND_ANIMATION)|float2|windDirection|float2(1.0, 0.0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING)|float3|worldSize||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING) && (FLORA_NORMAL_MAP)|float|floraNormalMapScale||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING)|float2|floraRoughnessMetallic||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING)|float2|floraBottomOcclusionShadow||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING) && (FLORA_FAKE_SHADOW)|float|floraFakeShadowIntensity||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING) && (FLORA_FAKE_SHADOW)|float4|floraFakeShadowOffsetScale||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING) && (FLORA_FAKE_SHADOW)|float2|floraFakeShadowAnimationFactor||
+P|(FLORA_LOD_TRANSITION_NEAR)|float2|floraLodTransitionNearRange||
+P|(FLORA_LOD_TRANSITION_FAR)|float2|floraLodTransitionFarRange||
+P|(ALPHATEST && ALPHATESTVALUE)|float|alphatestThreshold|0.0|
+P|(DEBUG_UNLIT)|float4|debugFlatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(FLORA_LAYING)|float2|floraLayingFadeOutRange||
+P|(VEGETATION_BEND)|float|grassBendWeight||
+P||float3|worldSize||
+P||float3|floraMinScale||
+P||float2|floraScaleRange||
+P||float|floraScaleFactorHorizontal||
+P||float|floraScaleFactorVertical||
+P||float|floraCameraBasedTilting||
+P|(FLORA_AMBIENT_ANIMATION)|float|floraInstanceMotion||
+P|(FLORA_AMBIENT_ANIMATION)|float|floraVertexMotion||
+P|(FLORA_WIND_ANIMATION || FLORA_BEAUTIFUL_WIND_ANIMATION)|float|floraWindMotion||
+P|!(FLORA_WIND_ANIMATION || FLORA_BEAUTIFUL_WIND_ANIMATION)|float2|floraAvgWindDisplacement||
+P|(FLORA_BEAUTIFUL_WIND_ANIMATION)|float2|windDirection||
+P|(FLORA_BEAUTIFUL_WIND_ANIMATION)|float2|noiseDirection||
+P|(FLORA_BEAUTIFUL_WIND_ANIMATION)|float|windForce||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_PBR_LIGHTING || FLORA_BEAUTIFUL_WIND_ANIMATION)|float|floraLocalHeight||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_PBR_LIGHTING)|float|floraNormalLifting||
+S|(FLORA_PBR_LIGHTING)|sampler2D|baseColorMap|
+S|!(FLORA_PBR_LIGHTING)|sampler2D|albedo|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (FLORA_PBR_LIGHTING)|sampler2D|floraPbrColorMap|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && !(FLORA_PBR_LIGHTING)|sampler2D|floraColorMap|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING) && (FLORA_NORMAL_MAP)|sampler2D|baseNormalMap|RG or AG(DXT5NM) or GA(ASTC) - normal
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING)|sampler2D|floraLightmap|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING) && (FLORA_EDGE_MAP)|sampler2D|floraEdgeMap|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER && FLORA_PBR_LIGHTING) && (FLORA_FAKE_SHADOW)|sampler2D|floraFakeShadow|
+S||sampler2D|heightmap|
+S|(!DRAW_DEPTH_ONLY && FLORA_PBR_LIGHTING)|sampler2D|floraLandscapeNormalMap|
+S|(FLORA_LAYING)|sampler2D|dynamicFloraLayingMap|
+S|(FLORA_BEAUTIFUL_WIND_ANIMATION)|sampler2D|windMap|
+S|(FLORA_BEAUTIFUL_WIND_ANIMATION)|sampler2D|noiseMap|
+
+[SHADER Default/geo-decal]
+P|(ENVIRONMENT_MAPPING)|float3|cubemapIntensity|float3(1.0, 1.0, 1.0)|
+P|(MATERIAL_TEXTURE && ALPHATEST && ALPHATESTVALUE)|float|alphatestThreshold|0.0|
+P|(MATERIAL_TEXTURE && ALPHASTEPVALUE && ALPHABLEND)|float|alphaStepValue|0.5|
+P|(GEO_DECAL_LIT)|float|inSpecularity|1.0|
+P|(GEO_DECAL_LIT)|float3|metalFresnelReflectance|float3(0.5, 0.5, 0.5)|
+P|(GEO_DECAL_LIT)|float|normalScale|1.0|
+P|(TILED_DECAL_MASK)|float4|decalTileColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 1)|float4|decalTileColor1|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 2)|float4|decalTileColor2|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 3)|float4|decalTileColor3|float4(1.0, 1.0, 1.0, 1.0)|
+P|((NORMALIZED_BLINN_PHONG && VIEW_SPECULAR) || (GEO_DECAL_LIT && (DECAL_IMAGE_LAYOUT == DECAL_IMG_RGBA)))|float|inGlossiness|0.5|
+P|(FLATCOLOR || FLATALBEDO)|float4|flatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(BLEND_WITH_CONST_ALPHA)|float|flatAlpha|1.0|
+P|(SETUP_LIGHTMAP && MATERIAL_DECAL)|float|lightmapSize|1.0|
+P|(LOD_TRANSITION)|float|lodTransitionThreshold|0.0|
+P|(GEO_DECAL_LIT) && (DECAL_IMAGE_LAYOUT_CHRA || DECAL_IMAGE_LAYOUT_CNAN)|float|normalIntensity|float(1)|
+P|(GEO_DECAL_LIT) && (DECAL_IMAGE_LAYOUT_CHRA)|float|heightNormalSmoothing|float(1)|
+P|(TEXTURE0_ANIMATION_SHIFT && TEXTURE0_SHIFT_ENABLED && TEXTURE0_SCALE_ENABLED)|float2|texture0Shift|float2(0,0)|
+P|(TEXTURE0_ANIMATION_SHIFT && TEXTURE0_SHIFT_ENABLED && TEXTURE0_SCALE_ENABLED)|float2|texture0Scale|float2(0,0)|
+P|(DISTANCE_ATTENUATION)|float|lightIntensity0|1.0|
+P|(!GEO_DECAL_LIT)|float|materialSpecularShininess|0.5|
+P|(!GEO_DECAL_LIT)|float|inSpecularity|1.0|
+P|(!GEO_DECAL_LIT)|float|inGlossiness|0.5|
+P|(!GEO_DECAL_LIT)|float3|metalFresnelReflectance|float3(0.5, 0.5, 0.5)|
+P|(MATERIAL_DETAIL || MATERIAL_DETAIL_NORMALMAP)|float2|detailTileCoordScale|float2(1.0, 1.0)|
+P|(TEXTURE0_SHIFT_ENABLED)|float2|texture0Shift|float2(0,0)|
+P|(TEXTURE0_SCALE_ENABLED)|float2|texture0Scale|float2(0,0)|
+P|(TEXTURE0_ANIMATION_SHIFT)|float2|tex0ShiftPerSecond|float2(0,0)|
+P|(MULTIPLE_DECAL_TEXTURES)|float4|jointToDecalTextureMapping||
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoPower|1.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoSpeed|1.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoAmplitude|0.5|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoMiddle|0.5|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWidth|0.1|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoSmooth|0.3|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWaveSpeed|2.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWaveLength|1.0|
+P|(GEO_DECAL_LIT && DECAL_IMAGE_LAYOUT_CHRA)|float2|heightTextureResolution||
+P|(GEO_DECAL_VERTICAL_FADE)|float|invDecalVerticalFadeWidth|0.0|
+S|(MATERIAL_TEXTURE) && (DECAL_IMAGE_LAYOUT == DECAL_IMG_RGBA)|sampler2D|albedo|
+S|(MATERIAL_TEXTURE) && ((!(DECAL_IMAGE_LAYOUT == DECAL_IMG_RGBA)) && (DECAL_IMAGE_LAYOUT_CHRA || DECAL_IMAGE_LAYOUT_CNAN))|sampler2D|paramMap|
+S|(MATERIAL_DECAL)|sampler2D|decal|
+S|(ALPHA_MASK)|sampler2D|alphamask|
+S|(MATERIAL_DETAIL)|sampler2D|detail|
+S|(MATERIAL_DETAIL_NORMALMAP)|sampler2D|detailNormalmap|
+S|(ENVIRONMENT_MAPPING)|samplerCUBE|cubemap|
+S|(TILED_DECAL_MASK)|sampler2D|decalmask|
+S|(TILED_DECAL_MASK)|sampler2D|decaltexture|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 1)|sampler2D|decalTexture1|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 2)|sampler2D|decalTexture2|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 3)|sampler2D|decalTexture3|
+
+[SHADER Default/grass]
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (USE_VEGETATION_LIT)|float|inGlossiness|0.5|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (USE_VEGETATION_LIT)|float|inSpecularity|1.0|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (USE_VEGETATION_LIT)|float3|metalFresnelReflectance|float3(0.5, 0.5, 0.5)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (USE_VEGETATION_LIT)|float|normalScale|1.0|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER))|float|grassBaseColorMult|2.0|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER))|float2|grassShadowDiffuseSpecMult|float2(0.5, 0.5)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (DEBUG_UNLIT)|float4|debugFlatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(USE_VERTEX_FOG) && (FOG_ATMOSPHERE) && (DISTANCE_ATTENUATION)|float|lightIntensity0|1.0|
+P|(VEGETATION_BEND)|float|grassBendWeight||
+P||float3|worldSize||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (GLOBAL_TINT)|float3|globalFlatColor|float3(0.5, 0.5, 0.5)|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER))|sampler2D|albedo|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (USE_VEGETATION_LIT)|sampler2D|normalmap|
+S||sampler2D|heightmap|
+S||sampler2D|vegetationColorMap|
+S|(VEGETATION_SEPARATE_DENSITY_MAP)|sampler2D|vegetationDensityMap|
+
+[SHADER Default/graybox]
+P||float|Size|1.0|
+P||float3|ColorFG|float3(1.0, 1.0, 1.0)|
+P||float3|ColorBG|float3(0.1, 0.1, 0.1)|
+P||float3|ColorMarkup|float3(0.5, 0.1, 0.5)|
+P||float|normalScale|1.0|
+P||float|metalnessProperty|0.0|
+P||float|roughnessProperty|0.0|
+P||float|occlusionOffset|0.0|
+P||float|occlusionScale|1.0|
+P||float4|baseColorFactor|float4(1.0, 1.0, 1.0, 1.0)|
+P||float2|roughnessMetallicFactor|float2(1.0, 1.0)|
+S||sampler2D|albedo|
+S||sampler2D|baseColorMap|
+
+[SHADER Default/graybox-legacy]
+P|(ENVIRONMENT_MAPPING)|float3|cubemapIntensity|float3(1.0, 1.0, 1.0)|
+P|(MATERIAL_TEXTURE && ALPHATEST && ALPHATESTVALUE)|float|alphatestThreshold|0.0|
+P|(MATERIAL_TEXTURE && ALPHASTEPVALUE && ALPHABLEND)|float|alphaStepValue|0.5|
+P|(PIXEL_LIT)|float|inSpecularity|1.0|
+P|(PIXEL_LIT)|float3|metalFresnelReflectance|float3(0.5, 0.5, 0.5)|
+P|(PIXEL_LIT)|float|normalScale|1.0|
+P|(TILED_DECAL_MASK)|float4|decalTileColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 1)|float4|decalTileColor1|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 2)|float4|decalTileColor2|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 3)|float4|decalTileColor3|float4(1.0, 1.0, 1.0, 1.0)|
+P|(NORMALIZED_BLINN_PHONG && VIEW_SPECULAR)|float|inGlossiness|0.5|
+P|(FLATCOLOR || FLATALBEDO)|float4|flatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(BLEND_WITH_CONST_ALPHA)|float|flatAlpha|1.0|
+P|(SETUP_LIGHTMAP && MATERIAL_DECAL)|float|lightmapSize|1.0|
+P|(LOD_TRANSITION)|float|lodTransitionThreshold|0.0|
+P||float|Size|1.0|
+P||float3|ColorFG|float3(1.0, 1.0, 1.0)|
+P||float3|ColorBG|float3(0.1, 0.1, 0.1)|
+P||float3|ColorMarkup|float3(0.5, 0.1, 0.5)|
+P||float3|albedoColorFactor|float3(1.0, 1.0, 1.0)|
+P|(DISTANCE_ATTENUATION)|float|lightIntensity0|1.0|
+P|(!PIXEL_LIT)|float|materialSpecularShininess|0.5|
+P|(!PIXEL_LIT)|float|inSpecularity|1.0|
+P|(!PIXEL_LIT)|float|inGlossiness|0.5|
+P|(!PIXEL_LIT)|float3|metalFresnelReflectance|float3(0.5, 0.5, 0.5)|
+P|(MATERIAL_DETAIL)|float2|detailTileCoordScale|float2(1.0, 1.0)|
+P|(TEXTURE0_SHIFT_ENABLED)|float2|texture0Shift|float2(0,0)|
+P|(TEXTURE0_ANIMATION_SHIFT)|float2|tex0ShiftPerSecond|float2(0,0)|
+P|(MULTIPLE_DECAL_TEXTURES)|float4|jointToDecalTextureMapping||
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoPower|1.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoSpeed|1.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoAmplitude|0.5|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoMiddle|0.5|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWidth|0.1|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoSmooth|0.3|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWaveSpeed|2.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWaveLength|1.0|
+S|(MATERIAL_TEXTURE)|sampler2D|albedo|
+S|(MATERIAL_DECAL)|sampler2D|decal|
+S|(ALPHA_MASK)|sampler2D|alphamask|
+S|(MATERIAL_DETAIL)|sampler2D|detail|
+S|(ENVIRONMENT_MAPPING)|samplerCUBE|cubemap|
+S|(PIXEL_LIT)|sampler2D|normalmap|
+S|(TILED_DECAL_MASK)|sampler2D|decalmask|
+S|(TILED_DECAL_MASK)|sampler2D|decaltexture|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 1)|sampler2D|decalTexture1|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 2)|sampler2D|decalTexture2|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 3)|sampler2D|decalTexture3|
+S||sampler2D|albedo|
+
+[SHADER Default/lit-materials]
+P|(ENVIRONMENT_MAPPING)|float3|cubemapIntensity|float3(1.0, 1.0, 1.0)|
+P|(MATERIAL_TEXTURE && ALPHATEST && ALPHATESTVALUE)|float|alphatestThreshold|0.0|
+P|(MATERIAL_TEXTURE && ALPHASTEPVALUE && ALPHABLEND)|float|alphaStepValue|0.5|
+P|(PIXEL_LIT)|float|inSpecularity|1.0|
+P|(PIXEL_LIT)|float3|metalFresnelReflectance|float3(0.5, 0.5, 0.5)|
+P|(PIXEL_LIT)|float|normalScale|1.0|
+P|(TILED_DECAL_MASK)|float4|decalTileColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 1)|float4|decalTileColor1|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 2)|float4|decalTileColor2|float4(1.0, 1.0, 1.0, 1.0)|
+P|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 3)|float4|decalTileColor3|float4(1.0, 1.0, 1.0, 1.0)|
+P|(NORMALIZED_BLINN_PHONG && VIEW_SPECULAR)|float|inGlossiness|0.5|
+P|(FLATCOLOR || FLATALBEDO)|float4|flatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(BLEND_WITH_CONST_ALPHA)|float|flatAlpha|1.0|
+P|(SETUP_LIGHTMAP && MATERIAL_DECAL)|float|lightmapSize|1.0|
+P|(LOD_TRANSITION)|float|lodTransitionThreshold|0.0|
+P|(DISTANCE_ATTENUATION)|float|lightIntensity0|1.0|
+P|(!PIXEL_LIT)|float|materialSpecularShininess|0.5|
+P|(!PIXEL_LIT)|float|inSpecularity|1.0|
+P|(!PIXEL_LIT)|float|inGlossiness|0.5|
+P|(!PIXEL_LIT)|float3|metalFresnelReflectance|float3(0.5, 0.5, 0.5)|
+P|(MATERIAL_DETAIL || MATERIAL_DETAIL_NORMALMAP)|float2|detailTileCoordScale|float2(1.0, 1.0)|
+P|(TEXTURE0_SHIFT_ENABLED)|float2|texture0Shift|float2(0,0)|
+P|(TEXTURE0_ANIMATION_SHIFT)|float2|tex0ShiftPerSecond|float2(0,0)|
+P|(MULTIPLE_DECAL_TEXTURES)|float4|jointToDecalTextureMapping||
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoPower|1.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoSpeed|1.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoAmplitude|0.5|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoMiddle|0.5|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWidth|0.1|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoSmooth|0.3|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWaveSpeed|2.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWaveLength|1.0|
+S|(MATERIAL_TEXTURE)|sampler2D|albedo|
+S|(MATERIAL_DECAL)|sampler2D|decal|
+S|(ALPHA_MASK)|sampler2D|alphamask|
+S|(MATERIAL_DETAIL)|sampler2D|detail|
+S|(MATERIAL_DETAIL_NORMALMAP)|sampler2D|detailNormalmap|
+S|(ENVIRONMENT_MAPPING)|samplerCUBE|cubemap|
+S|(PIXEL_LIT)|sampler2D|normalmap|
+S|(TILED_DECAL_MASK)|sampler2D|decalmask|
+S|(TILED_DECAL_MASK)|sampler2D|decaltexture|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 1)|sampler2D|decalTexture1|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 2)|sampler2D|decalTexture2|
+S|(TILED_DECAL_MASK) && (DECAL_TEXTURE_COUNT > 3)|sampler2D|decalTexture3|
+
+[SHADER Default/materials]
+P|(ENVIRONMENT_MAPPING)|float3|cubemapIntensity|float3(1.0, 1.0, 1.0)|
+P|(ENVIRONMENT_MAPPING)|float|reflectionLerpEnvMap|0.5|
+P|(ENVIRONMENT_MAPPING)|float|reflectionSpecParamGloss|0.45|
+P|(ENVIRONMENT_MAPPING)|float|reflectionAddDiffuse|0.0|
+P|(ENVIRONMENT_MAPPING)|float|reflectionMaskMultiplier|100.0|
+P|(ENVIRONMENT_MAPPING)|float|reflectionMultLightmap|2.0|
+P|(MATERIAL_TEXTURE && ALPHATEST && ALPHATESTVALUE)|float|alphatestThreshold|0.0|
+P|(MATERIAL_TEXTURE && ALPHASTEPVALUE && ALPHABLEND)|float|alphaStepValue|0.5|
+P|(TILED_DECAL_MASK)|float4|decalTileColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(FLATCOLOR || FLATALBEDO)|float4|flatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(BLEND_WITH_CONST_ALPHA)|float|flatAlpha|1.0|
+P|(SETUP_LIGHTMAP && (MATERIAL_DECAL || MATERIAL_LIGHTMAP))|float|lightmapSize|1.0|
+P|(BLEND_BY_ANGLE)|float2|angleBlendBounds|float2(0.0, 1.0)|
+P|(BLEND_BY_ANGLE)|float|angleBlendPower|1.0|
+P|(BLEND_BY_ANGLE)|float|angleBlendInversion|0.0|
+P|(LOD_TRANSITION)|float|lodTransitionThreshold|0.0|
+P|(GLOBAL_TINT) && (!IGNORE_GLOBAL_FLAT_COLOR)|float3|globalFlatColor|float3(0.5, 0.5, 0.5)|
+P|(GLOBAL_TINT) && (!IGNORE_LIGHTMAP_ADJUSTMENT && (MATERIAL_DECAL || MATERIAL_LIGHTMAP))|float3|materialLightmapAdjustment|float3(0.0, 1.0, 1.0)|
+P|(ENVIRONMENT_MAPPING)|float3|reflectionMetalFresnelReflectance|float3(0.5, 0.55, 0.3)|
+P|(ENVIRONMENT_MAPPING)|float|reflectionBrightenEnvMap|2.8|
+P|(ENVIRONMENT_MAPPING)|float|reflectionSpecular|1.0|
+P|(MATERIAL_LIGHTMAP && VIEW_DIFFUSE && !SETUP_LIGHTMAP)|float2|uvOffset|float2(0,0)|
+P|(MATERIAL_LIGHTMAP && VIEW_DIFFUSE && !SETUP_LIGHTMAP)|float2|uvScale|float2(0,0)|
+P|(MATERIAL_DETAIL)|float2|detailTileCoordScale|float2(1.0, 1.0)|
+P|(TEXTURE0_SHIFT_ENABLED)|float2|texture0Shift|float2(0, 0)|
+P|(TEXTURE0_SCALE_ENABLED)|float2|texture0Scale|float2(1.0, 1.0)|
+P|(TEXTURE0_ANIMATION_SHIFT)|float2|tex0ShiftPerSecond|float2(0, 0)|
+P|(FLOWMAP)|float|flowAnimSpeed|0|
+P|(FLOWMAP)|float|flowAnimOffset|0|
+P|(VERTEX_COLOR && DISTANCE_FADE_OUT)|float2|distanceFadeNearFarSq||
+S|(MATERIAL_TEXTURE)|sampler2D|albedo|
+S|(ENVIRONMENT_MAPPING)|sampler2D|envReflectionMask|
+S|(ENVIRONMENT_MAPPING)|samplerCUBE|cubemap|
+S|(MATERIAL_DECAL)|sampler2D|decal|
+S|(ALPHA_MASK)|sampler2D|alphamask|
+S|(MATERIAL_DETAIL)|sampler2D|detail|
+S|(MATERIAL_LIGHTMAP && VIEW_DIFFUSE)|sampler2D|lightmap|
+S|(FLOWMAP)|sampler2D|flowmap|
+S|(TILED_DECAL_MASK)|sampler2D|decalmask|
+S|(TILED_DECAL_MASK)|sampler2D|decaltexture|
+
+[SHADER Default/pbr]
+P|(ALPHATEST && ALPHATESTVALUE)|float|alphatestThreshold|0.0|
+P|(ALPHASTEPVALUE && ALPHABLEND)|float|alphaStepValue|0.5|
+P||float|normalScale|1.0|
+P|(TILED_DECAL_MASK) && (TILED_DECAL_BLEND_NORMAL)|float|decalNormalBlend|0.5|
+P|(DIRT_COVERAGE)|float4|dirtColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(DIRT_COVERAGE)|float|dirtRoughness|0.9|
+P|(DIRT_COVERAGE)|float|dirtStrength|0.0|
+P|(WETNESS_MULTILEVEL || WETNESS_SIMPLIFIED) && (WETNESS_SIMPLIFIED)|float|simpleWetnessStrength|0.0|
+P|((!(WETNESS_MULTILEVEL || WETNESS_SIMPLIFIED)) && (GLOBAL_PBR_TINT)) && (!IGNORE_BASE_COLOR_PBR_TINT)|float3|baseColorPbrTint|float3(0.5, 0.5, 0.5)|
+P|((!(WETNESS_MULTILEVEL || WETNESS_SIMPLIFIED)) && (GLOBAL_PBR_TINT)) && (!IGNORE_ROUGHNESS_PBR_TINT)|float|roughnessPbrTint|0.5|
+P|(BLEND_WITH_CONST_ALPHA)|float|flatAlpha|1.0|
+P||float4|baseColorFactor|float4(1.0, 1.0, 1.0, 1.0)|
+P||float2|roughnessMetallicFactor|float2(1.0, 1.0)|
+P|(AMBIENT_ATTENUATION_BOX)|float3|attenuationBoxPosition|float3(0,0,0)|
+P|(AMBIENT_ATTENUATION_BOX)|float3|attenuationBoxHalfSize|float3(0,0,0)|
+P|(AMBIENT_ATTENUATION_BOX)|float3|attenuationBoxSmoothness|float3(0,0,0)|
+P|(LOD_TRANSITION)|float|lodTransitionThreshold|0.0|
+P|(EMISSIVE_COLOR)|float3|emissiveColor|float3(1.0, 1.0, 1.0)|
+P|(TILED_DECAL_EMISSIVE_COLOR)|float3|tiledDecalEmissiveColor|float3(1.0, 1.0, 1.0)|
+P|(TILED_DECAL_EMISSIVE_ALBEDO)|float|tiledDecalEmissiveAlbedoFactor|1.001|
+P|(EMISSIVE_ALBEDO)|float|emissiveAlbedoFactor|1.001|
+P|(PBR_LIGHTMAP)|float2|pbrUvOffset|float2(0,0)|
+P|(PBR_LIGHTMAP)|float2|pbrUvScale|float2(0,0)|
+P|(PBR_DETAIL)|float2|pbrDetailTileCoordScale|float2(1.0, 1.0)|
+P|(DISTANCE_ATTENUATION)|float|lightIntensity0|1.0|
+P|(TEXTURE0_SHIFT_ENABLED)|float2|texture0Shift|float2(0,0)|
+P|(TEXTURE0_ANIMATION_SHIFT)|float2|tex0ShiftPerSecond|float2(0,0)|
+P|(MULTIPLE_DECAL_TEXTURES)|float4|jointToDecalTextureMapping||
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoPower|1.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoSpeed|1.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoAmplitude|0.5|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoMiddle|0.5|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWidth|0.1|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoSmooth|0.3|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWaveSpeed|2.0|
+P|(TILED_DECAL_MASK && TILED_DECAL_ANIMATED_EMISSION)|float|aniCamoWaveLength|1.0|
+S|(PBR_LIGHTMAP)|sampler2D|pbrLightmap|RG or AG(DXT5NM) or GA(ASTC) - directional shadow / ambient occlusion
+S|(TILED_DECAL_MASK)|sampler2DArray|decalColorMap|RGB - decal color, A - decal alpha
+S|(TILED_DECAL_MASK) && (TILED_DECAL_OVERRIDE_ROUGHNESS_METALLIC)|sampler2DArray|decalRMMap|RG or AG(DXT5NM) or GA(ASTC) - roughness / metallic
+S|(TILED_DECAL_MASK) && (TILED_DECAL_BLEND_NORMAL)|sampler2DArray|decalNormalMap|RG or AG(DXT5NM) or GA(ASTC) - normal
+S|(DIRT_COVERAGE)|sampler2D|dirtNormalMap|RG or AG(DXT5NM) or GA(ASTC) - normal
+S|(DIRT_COVERAGE)|sampler2D|dirtHeightMap|R or A (API specific) - dirt height
+S||sampler2D|baseColorMap|RGB - albedo color, A - alpha
+S||sampler2D|baseNormalMap|RG or AG(DXT5NM) or GA(ASTC) - normal
+S||sampler2D|baseRMMap|RG or AG(DXT5NM) or GA(ASTC) - roughness / metallic
+S||sampler2D|miscMap|RG or AG(DXT5NM) or GA(ASTC) - ambient occlusion / emissive
+S||sampler2D|maskMap|RG or AG(DXT5NM) or GA(ASTC) - decal mask / dirt mask
+S|(PBR_DECAL)|sampler2D|pbrDecalColorRoughnessMap|RGB - albedo color, A - roughness
+S|(PBR_DECAL)|sampler2D|pbrDecalLightmap|RG or AG(DXT5NM) or GA(ASTC) - directional shadow / ambient occlusion
+S|(PBR_DETAIL)|sampler2D|pbrDetailColorMap|RGB - albedo color
+S|(PBR_DETAIL)|sampler2D|pbrDetailNormalMap|RG or AG(DXT5NM) or GA(ASTC) - normal
+S|(PBR_DETAIL)|sampler2D|pbrDetailRoughnessAOMap|RG or AG(DXT5NM) or GA(ASTC) - roughness / ambient occlusion
+
+[SHADER Default/simple-color]
+P|(DEBUG_UNLIT)|float4|debugFlatColor|float4(1.0, 0.0, 1.0, 1.0)|
+P|(FLATCOLOR)|float4|flatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(!DEBUG_UNLIT || SIMPLE_COLOR_RECEIVED_SHADOW_ONLY_ENABLED)|float4|debugFlatColor|float4(1.0, 0.0, 1.0, 1.0)|
+
+[SHADER Default/skyobject-materials]
+P|(FLATCOLOR)|float4|flatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(DEBUG_UNLIT)|float4|debugFlatColor|float4(1.0, 0.0, 1.0, 1.0)|
+P|(FLOWMAP)|float|flowAnimSpeed|0|
+P|(FLOWMAP)|float|flowAnimOffset|0|
+S||sampler2D|albedo|
+S|(FLOWMAP)|sampler2D|flowmap|
+
+[SHADER Default/speedtree-materials]
+P|(PBR_SPEEDTREE)|float|normalScale|1.0|
+P|(PBR_SPEEDTREE)|float|metallness|0.0|
+P|(PBR_SPEEDTREE)|float2|pbrTextureAOBrightnessContrast|float2(0.0f, 1.0f)|
+P|(PBR_SPEEDTREE)|float|pbrShadowLighten|0.0f|
+P|(ALPHATEST && ALPHATESTVALUE)|float|alphatestThreshold|0.0|
+P|(ALPHASTEPVALUE && ALPHABLEND)|float|alphaStepValue|0.5|
+P|(PBR_SPEEDTREE && PBR_BASE_COLOR_FACTOR)|float4|baseColorFactor|float4(1.0, 1.0, 1.0, 1.0)|
+P|((!(PBR_SPEEDTREE && PBR_BASE_COLOR_FACTOR)) && (FLATCOLOR || FLATALBEDO))|float4|flatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(DEBUG_UNLIT)|float4|debugFlatColor|float4(1.0, 0.0, 1.0, 1.0)|
+P|(LOD_TRANSITION)|float|lodTransitionThreshold|0.0|
+P|(PBR_SPEEDTREE) && (GLOBAL_PBR_TINT) && (!IGNORE_BASE_COLOR_PBR_TINT)|float3|speedTreeBaseColorPbrTint|float3(0.5, 0.5, 0.5)|
+P|(PBR_SPEEDTREE) && (GLOBAL_PBR_TINT) && (!IGNORE_ROUGHNESS_PBR_TINT)|float|speedTreeRoughnessPbrTint|0.5|
+P|!(PBR_SPEEDTREE) && (!IGNORE_GLOBAL_FLAT_COLOR && GLOBAL_TINT)|float3|globalFlatColor|float3(0.5, 0.5, 0.5)|
+P||float|cutLeafEnabled|0.0|
+P||float|cutLeafDistance|1.0|
+P||float2|leafOscillationParams|float2(0.0, 0.0)|x: A*sin(T); y: A*cos(T);
+P|(BEAUTIFUL_WIND_ANIMATION)|float3|worldSize||
+P|(BEAUTIFUL_WIND_ANIMATION)|float2|windDirection||
+P|(BEAUTIFUL_WIND_ANIMATION)|float2|noiseDirection||
+P|(BEAUTIFUL_WIND_ANIMATION)|float|windForce||
+P|(BEAUTIFUL_WIND_ANIMATION)|float|treeWindMotion||
+P|(BEAUTIFUL_WIND_ANIMATION)|float|windDelay||
+P|!(BEAUTIFUL_WIND_ANIMATION)|float2|trunkOscillationParams|float2(0.0, 0.0)|
+P|(TEXTURE0_SHIFT_ENABLED)|float2|texture0Shift|float2(0, 0)|
+P|(TEXTURE0_ANIMATION_SHIFT)|float2|tex0ShiftPerSecond|float2(0, 0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (SPHERICAL_LIT) && (PBR_SPEEDTREE)|float3|normalSphereBendCenter|float3(0.0f, 0.0f, 0.0f)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (SPHERICAL_LIT) && (PBR_SPEEDTREE)|float|normalSphereBendZSquish|1.0f|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (SPHERICAL_LIT) && (PBR_SPEEDTREE)|float|normalSphereBendTerm|0.0f|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (SPHERICAL_LIT) && (PBR_SPEEDTREE)|float2|pbrVertexAOBrightnessContrast|float2(0.0f, 1.0f)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (SPHERICAL_LIT) && (PBR_SPEEDTREE)|float|pbrSHOcclusionMult|2.0f|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (SPHERICAL_LIT) && !(PBR_SPEEDTREE)|float2|vertexAOBrightnessContrast|float2(0.0f, 1.0f)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (SPHERICAL_LIT) && !(PBR_SPEEDTREE)|float|shOcclusionMult|2.0f|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && !(SPHERICAL_LIT)|float4|treeLeafColorMul|float4(0.5,0.5,0.5,0.5)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && !(SPHERICAL_LIT)|float|treeLeafOcclusionOffset|0.0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && !(SPHERICAL_LIT)|float|treeLeafOcclusionMul|0.5|
+S|(PBR_SPEEDTREE)|sampler2D|baseColorMap|RGB - albedo color (SRGB), A - alpha
+S|(PBR_SPEEDTREE)|sampler2D|baseNormalMap|RG or AG(DXT5NM) or GA(ASTC) - normal
+S|(PBR_SPEEDTREE)|sampler2D|roughnessAOMap|RG or AG(DXT5NM) or GA(ASTC) - roughness / ambient occlusion
+S|!(PBR_SPEEDTREE)|sampler2D|albedo|
+S|(BEAUTIFUL_WIND_ANIMATION)|sampler2D|windMap|
+S|(BEAUTIFUL_WIND_ANIMATION)|sampler2D|noiseMap|
+
+[SHADER Default/spherical-lit-materials]
+P|(MATERIAL_TEXTURE && ALPHATEST && ALPHATESTVALUE)|float|alphatestThreshold|0.0|
+P|(MATERIAL_TEXTURE && ALPHASTEPVALUE && ALPHABLEND)|float|alphaStepValue|0.5|
+P|(TILED_DECAL_MASK)|float4|decalTileColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(FLATCOLOR || FLATALBEDO)|float4|flatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(LOD_TRANSITION)|float|lodTransitionThreshold|0.0|
+P|(!IGNORE_GLOBAL_FLAT_COLOR && GLOBAL_TINT)|float3|globalFlatColor|float3(0.5, 0.5, 0.5)|
+P|(MATERIAL_DETAIL)|float2|detailTileCoordScale|float2(1.0, 1.0)|
+P|(TEXTURE0_SHIFT_ENABLED)|float2|texture0Shift|float2(0,0)|
+P|(TEXTURE0_ANIMATION_SHIFT)|float2|tex0ShiftPerSecond|float2(0,0)|
+P|(FLOWMAP)|float|flowAnimSpeed|0|
+P|(FLOWMAP)|float|flowAnimOffset|0|
+S|(MATERIAL_TEXTURE)|sampler2D|albedo|
+S|(MATERIAL_DECAL)|sampler2D|decal|
+S|(ALPHA_MASK)|sampler2D|alphamask|
+S|(MATERIAL_DETAIL)|sampler2D|detail|
+S|(FLOWMAP)|sampler2D|flowmap|
+S|(TILED_DECAL_MASK)|sampler2D|decalmask|
+S|(TILED_DECAL_MASK)|sampler2D|decaltexture|
+
+[SHADER Default/surface]
+P||float|normalScale|1.0|
+P|(!TEXTURE_METALNESS)|float|metalness|0.0|
+P||float|occlusionOffset|0.0|
+P||float|occlusionScale|1.0|
+P|(SURF__PARALLAX_LAYER_COUNT > 1)|float|layersDepth|1|
+P|(SURF__PARALLAX_LAYER_COUNT > 1)|float|layersNoiseIntensity|0|
+P|(SURF__PARALLAX_LAYER_COUNT > 1)|float|layersNormalDistortion|0|
+P|(SURF__PARALLAX_LAYER_COUNT > 1)|float4|bottomBaseColorFactor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(SURF__PARALLAX_LAYER_COUNT > 1)|float|fresnelBias|0.0|
+P|(SURF__PARALLAX_LAYER_COUNT > 1)|float|fresnelPow|1.0|
+P||float4|baseColorFactor|float4(1.0, 1.0, 1.0, 1.0)|
+P||float2|roughnessMetallicFactor|float2(1.0, 1.0)|
+P|(PBR_LIGHTMAP)|float2|pbrUvOffset|float2(0,0)|
+P|(PBR_LIGHTMAP)|float2|pbrUvScale|float2(0,0)|
+S|(PBR_LIGHTMAP)|sampler2D|pbrLightmap|RG or AG(DXT5NM) or GA(ASTC) - directional shadow / ambient occlusion
+S||sampler2D|surfaceNormalMap|RG or AG(DXT5NM) or GA(ASTC) - normal
+S||sampler2D|surfaceParamMap|RGBA - c-mask / b-mask or w-mask / roughness / metallic
+
+[SHADER Default/surface-legacy]
+P|(SETUP_LIGHTMAP && MATERIAL_LIGHTMAP)|float|lightmapSize|1.0|
+P|(GLOBAL_TINT) && (!IGNORE_GLOBAL_FLAT_COLOR)|float3|globalFlatColor|float3(0.5, 0.5, 0.5)|
+P|(GLOBAL_TINT) && (!IGNORE_LIGHTMAP_ADJUSTMENT && (MATERIAL_DECAL || MATERIAL_LIGHTMAP))|float3|materialLightmapAdjustment|float3(0.0, 1.0, 1.0)|
+P||float3|albedoColorFactor|float3(1.0, 1.0, 1.0)|
+P|(LEGACY_SURF__PARALLAX_LAYER_COUNT > 1)|float|albedoLayersDepth|1|
+P|(LEGACY_SURF__PARALLAX_LAYER_COUNT > 1)|float|albedoLayersNoiseIntensity|0|
+P|(LEGACY_SURF__PARALLAX_LAYER_COUNT > 1)|float3|bottomAlbedoColorFactor|float3(1.0, 1.0, 1.0)|
+P|(LEGACY_SURF__PARALLAX_LAYER_COUNT > 1)|float|refractionAttenuationIntensity|float(1.0)|
+P|(MATERIAL_LIGHTMAP && VIEW_DIFFUSE && !SETUP_LIGHTMAP)|float2|uvOffset|float2(0,0)|
+P|(MATERIAL_LIGHTMAP && VIEW_DIFFUSE && !SETUP_LIGHTMAP)|float2|uvScale|float2(0,0)|
+S||sampler2D|albedo|
+S|(MATERIAL_LIGHTMAP && VIEW_DIFFUSE)|sampler2D|lightmap|
+
+[SHADER Default/water]
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (WATER_RIPPLES)|float|ripplesIntensity|0.5|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (WATER_RIPPLES)|float|ripplesNormalStrength|1.0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (WATER_RIPPLES)|float|ripplesAnimationFrameTime|0.1|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (REAL_REFLECTION)|float|distortionFallSquareDist|1.0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (REAL_REFLECTION)|float|reflectionDistortion|0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (REAL_REFLECTION) && (REAL_REFRACTION)|float|refractionDistortion|0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (REAL_REFLECTION) && (REAL_REFRACTION)|float3|refractionTintColor|float3(1, 1, 1)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (REAL_REFLECTION) && (SPECULAR)|float|inGlossiness|0.5|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (REAL_REFLECTION) && (SPECULAR)|float|inSpecularity|0.5|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (RECEIVE_SHADOW)|float3|pixelLitShadowColor|float3(0.9, 0.9, 0.9)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT)|float3|reflectionTintColor|float3(1, 1, 1)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT)|float|fresnelBias|0.0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT)|float|fresnelPow|0.0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (!PIXEL_LIT)|float3|decalTintColor|float3(0,0,0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (!PIXEL_LIT)|float3|reflectanceColor|float3(0,0,0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (WATER_DEFORMATION)|float4|foamColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(DEBUG_UNLIT)|float4|debugFlatColor|float4(1.0, 1.0, 1.0, 1.0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (WATER_RENDER_OBJECT)|float3|inputTangent||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (WATER_RENDER_OBJECT)|float4|texCoordTransform0||
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER)|float2|normal0ShiftPerSecond|float2(0, 0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER)|float2|normal1ShiftPerSecond|float2(0, 0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER)|float|normal0Scale|0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER)|float|normal1Scale|0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT && WATER_RIPPLES)|float|ripplesUvScale|1.0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT && WATER_RIPPLES)|float|ripplesNoiseUvScale|1.0|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT && WATER_RIPPLES)|float2|ripplesNoiseUvShiftPerSecond|float2(0.0, 0.0)|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT)|sampler2D|normalmap|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (WATER_RIPPLES)|sampler2D|ripplesNormalMap|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (WATER_RIPPLES)|sampler2D|perlinNoise|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (REAL_REFLECTION)|sampler2D|dynamicReflection|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (PIXEL_LIT) && (REAL_REFLECTION) && (REAL_REFRACTION)|sampler2D|dynamicRefraction|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && !(PIXEL_LIT)|sampler2D|albedo|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && !(PIXEL_LIT)|sampler2D|decal|
+S|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER) && (!REAL_REFLECTION)|samplerCUBE|cubemap|
+S|(WATER_DEFORMATION)|sampler2D|dynamicWaterDeformationMap|
+
+[SHADER Landscape/landscape-editor]
+P||float3|tileColor0|float3(1, 1, 1)|
+P||float3|tileColor1|float3(1, 1, 1)|
+P||float3|tileColor2|float3(1, 1, 1)|
+P||float3|tileColor3|float3(1, 1, 1)|
+P|(LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND)|float4|heightMapScaleColor||
+P|(LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND)|float4|heightMapOffsetColor||
+P|(LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND)|float4|heightMapSoftnessColor||
+P|(LANDSCAPE_CURSOR)|float4|cursorCoordSize|float4(0, 0, 1, 1)|
+P||float2|textureTiling|float2(50, 50)|
+S||sampler2D|tileTexture0|
+S|(LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND)|sampler2D|tileHeightTexture|
+S|(LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND)|sampler2D|tileMaskHeightBlend|
+S|!(LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND)|sampler2D|tileMask|
+S||sampler2D|colorTexture|
+S|(LANDSCAPE_TOOL)|sampler2D|toolTexture|
+S|(LANDSCAPE_CURSOR)|sampler2D|cursorTexture|
+S|(LANDSCAPE_USE_INSTANCING)|sampler2D|heightmap|
+
+[SHADER Landscape/tilemask]
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR) && (GLOBAL_PBR_TINT) && (!IGNORE_BASE_COLOR_PBR_TINT)|float3|baseColorPbrTint|float3(0.5, 0.5, 0.5)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR) && (GLOBAL_PBR_TINT)|float4|landscapeTilesRoughnessPbrTint|float4(0.5, 0.5, 0.5, 0.5)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && !(LANDSCAPE_PBR) && (GLOBAL_TINT) && (!IGNORE_GLOBAL_FLAT_COLOR)|float3|globalFlatColor|float3(0.5, 0.5, 0.5)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && !(LANDSCAPE_PBR) && (GLOBAL_TINT) && (LANDSCAPE_SEPARATE_LIGHTMAP_CHANNEL || LANDSCAPE_LIGHTMAP)|float3|landscapeLightmapAdjustment|float3(0.0, 1.0, 1.0)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_USE_RELAXMAP)|float|relaxmapScale|1.0|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER))|float3|tileColor0|float3(1, 1, 1)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER))|float3|tileColor1|float3(1, 1, 1)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER))|float3|tileColor2|float3(1, 1, 1)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER))|float3|tileColor3|float3(1, 1, 1)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR || USE_LANDSCAPE_SCALED_TILES_NON_PBR)|float|tileScale0|1.0|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR || USE_LANDSCAPE_SCALED_TILES_NON_PBR)|float|tileScale1|1.0|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR || USE_LANDSCAPE_SCALED_TILES_NON_PBR)|float|tileScale2|1.0|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR || USE_LANDSCAPE_SCALED_TILES_NON_PBR)|float|tileScale3|1.0|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && ((LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND) || LANDSCAPE_PBR)|float4|heightMapScaleColor||
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && ((LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND) || LANDSCAPE_PBR)|float4|heightMapOffsetColor||
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && ((LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND) || LANDSCAPE_PBR)|float4|heightMapSoftnessColor||
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && ((LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND) || LANDSCAPE_PBR)|float|tilemaskWeight|0.15|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (CURSOR)|float4|cursorCoordSize|float4(0,0,1,1)|
+P|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (DEBUG_UNLIT)|float4|debugFlatColor|float4(1.0, 0.0, 1.0, 1.0)|
+P|(!DRAW_DEPTH_ONLY && !DRAW_GBUFFER)|float2|textureTiling|float2(50,50)|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && ((LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND) || LANDSCAPE_PBR)|sampler2D|tileMaskHeightBlend|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && ((LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND) || LANDSCAPE_PBR) && (!LANDSCAPE_PBR)|sampler2D|tileHeightTexture|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && !((LANDSCAPE_HEIGHT_BLEND_ALLOWED && LANDSCAPE_HEIGHT_BLEND) || LANDSCAPE_PBR)|sampler2D|tileMask|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (!LANDSCAPE_PBR)|sampler2D|tileTexture0|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (!LANDSCAPE_PBR)|sampler2D|colorTexture|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (!LANDSCAPE_PBR) && (LANDSCAPE_LIGHTMAP)|sampler2D|lightmap|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR)|sampler2D|pbrAlbedoRoughnessMap|RGB - global Albedo attenuation, A - global Roughness attenuation
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR)|sampler2D|pbrLandscapeNormalMap|RG or AG(DXT5NM) or GA(ASTC) - global Normal
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR)|sampler2D|pbrLandscapeLightmap|RG or AG(DXT5NM) or GA(ASTC) - baked shadow / baked AO
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR)|sampler2DArray|tileAlbedoHeightArray|RGB - Albedo, A - Height for heightblending
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR)|sampler2DArray|tileNormalArray|RG or AG(DXT5NM) or GA(ASTC) - normal
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR) && (LANDSCAPE_HAS_METALLIC_AND_EMISSION)|sampler2DArray|tileRoughnessMetallicArray|RG or AG(DXT5NM) or GA(ASTC) - roughness / metallic
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR) && (LANDSCAPE_HAS_METALLIC_AND_EMISSION)|sampler2DArray|tileAOEmissionArray|RG or AG(DXT5NM) or GA(ASTC) - AO / emission
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_PBR) && !(LANDSCAPE_HAS_METALLIC_AND_EMISSION)|sampler2DArray|tileRoughnessAOArray|RG or AG(DXT5NM) or GA(ASTC) - roughness / AO
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (LANDSCAPE_USE_RELAXMAP)|sampler2D|relaxmap|
+S|!((!(DRAW_DEPTH_ONLY)) && (DRAW_GBUFFER)) && (CURSOR)|sampler2D|cursorTexture|
+S|(LANDSCAPE_USE_INSTANCING)|sampler2D|heightmap|
+S|(LANDSCAPE_PBR && DRAW_GBUFFER)|sampler2D|pbrLandscapeNormalMap|
+
+[SHADER Landscape/tilemask-editor]
+P||float|intensity|1.0|
+P|(DRAW_TYPE == DRAW_TYPE_COPY_PASTE)|float2|copypasteOffset|float2(0, 0)|
+S||sampler2D|sourceTexture|
+S||sampler2D|toolTexture|
+
+[SHADER Silhouette/silhouette]
+P||float4|silhouetteColor||
+P||float|silhouetteScale|1.0|
+P||float|silhouetteExponent|0|
+
+[SHADER post-effect]
+P|(POSTEFFECT__SHARPEN)|float2|PixelSize|1.0/1024.0|
+P|(POSTEFFECT__SHARPEN)|float|Sharpen_Intensity|0.5|
+P|(POSTEFFECT__TONEMAP)|float|Tonemap_ShoulderStrength|0.22|
+P|(POSTEFFECT__TONEMAP)|float|Tonemap_LinearStrength|0.3|
+P|(POSTEFFECT__TONEMAP)|float|Tonemap_LinearAngle|0.1|
+P|(POSTEFFECT__TONEMAP)|float|Tonemap_ToeStrength|0.20|
+P|(POSTEFFECT__TONEMAP)|float|Tonemap_ToeNumerator|0.01|
+P|(POSTEFFECT__TONEMAP)|float|Tonemap_ToeDenominator|0.30|
+P|(POSTEFFECT__TONEMAP)|float|Tonemap_WhitePoint|1.0|
+P|(POSTEFFECT__CHROMA_SCALE)|float3|ChromaScale|float3(1.0,1.0,1.0)|
+P|(POSTEFFECT__CHROMA_OFFSET)|float2|ChromaOffsetR||
+P|(POSTEFFECT__CHROMA_OFFSET)|float2|ChromaOffsetG||
+P|(POSTEFFECT__CHROMA_OFFSET)|float2|ChromaOffsetB||
+P|(POSTEFFECT__DISTORTION)|float|Distortion_BaseOffset|1.0/1024.0|
+P|(POSTEFFECT__DISTORTION)|float2|DynRes_Scale|float2(1.0, 1.0)|
+S||sampler2D|postEffectRT|
+S|(POSTEFFECT__DISTORTION)|sampler2D|dbuffer|
+
+[MATERIAL 2d.AlphaFill.material]
+shader=2d/alpha-fill
+defines=
+
+[MATERIAL 2d.Color.material]
+shader=2d/2d
+defines=
+
+[MATERIAL 2d.Composit.material]
+shader=2d/composit
+defines=
+preset=Clamp:CLAMP
+
+[MATERIAL 2d.DistanceFont.material]
+shader=2d/df
+defines=
+
+[MATERIAL 2d.Textured.Alphablend.material]
+shader=2d/2d
+defines=TEXTURED
+preset=Clamp:CLAMP
+
+[MATERIAL 2d.Textured.material]
+shader=2d/2d
+defines=TEXTURED
+preset=Alpha8:ALPHA8
+preset=Red8ToAlpha:RED8_TO_ALPHA
+preset=Grayscale:GRAYSCALE
+
+[MATERIAL AdditiveLight.material]
+shader=Default/additive-light
+defines=[ BLENDING, 2 ]
+preset=Debug:[ BLENDING, 3 ],[ DECAL_DEBUG, 1 ]
+preset=CullFrontDepthGreater:
+
+[MATERIAL BlinnPhongAllQualities.material]
+shader=Default/lit-materials
+defines=MATERIAL_TEXTURE,NORMALIZED_BLINN_PHONG
+preset=HighlightAnimation:
+preset=AlphaTest:ALPHATEST,ALPHATESTVALUE
+preset=Dissolve:DISSOLVE
+preset=AlphaBlend:ALPHATEST,ALPHATESTVALUE,ALPHABLEND
+preset=ForceAfterOpaqueLayer:
+preset=ForceAlphaTestLayer:
+preset=ForceAfterDynamicDecalsLayer:
+preset=ForceTranclucentLayer:
+preset=ForceDrawGBufferPass:
+preset=DisableDepthWrite:
+preset=BlendWithConstAlpha:BLEND_WITH_CONST_ALPHA
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=LodTransition:LOD_TRANSITION
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DisableShadowTransition:
+preset=NoDepthTest:
+
+[MATERIAL DebugDraw/Debug.AdditiveLightParticles.NoDepth.material]
+shader="~res:/Materials/Shaders/Default/additive-light"
+defines=
+
+[MATERIAL DebugDraw/Debug.Alphablend.material]
+shader="~res:/Materials/Shaders/DebugDraw/debugdraw"
+defines="ALPHABLEND"
+preset=NoDepthTest:
+
+[MATERIAL DebugDraw/Debug.MeshParticles.NoDepth.material]
+shader="~res:/Materials/Shaders/Default/mesh-particle-materials"
+defines="MATERIAL_TEXTURE","ALPHABLEND"
+
+[MATERIAL DebugDraw/Debug.Opaque.material]
+shader="~res:/Materials/Shaders/DebugDraw/debugdraw"
+defines=
+preset=NoDepthTest:
+
+[MATERIAL DebugDraw/Debug.Particles.NoDepth.material]
+shader="~res:/Materials/Shaders/Default/particle-materials"
+defines="MATERIAL_TEXTURE","ALPHABLEND","VERTEX_COLOR"
+
+[MATERIAL DebugDraw/Debug.Particles.material]
+shader="~res:/Materials/Shaders/DebugDraw/particlesdebugoverlay"
+defines="ALPHABLEND"
+
+[MATERIAL DebugDraw/RenderDebug.Depth.material]
+shader=DebugDraw/depth
+defines=
+
+[MATERIAL DebugDraw/RenderDebug.Heat.material]
+shader=DebugDraw/heat
+defines=
+
+[MATERIAL DebugDraw/RenderDebug.Normals.material]
+shader=DebugDraw/normals
+defines=
+
+[MATERIAL DebugDraw/Wireframe.material]
+shader="~res:/Materials/Shaders/DebugDraw/debugdraw"
+defines=
+preset=NoDepthTest:
+
+[MATERIAL DebugDraw/WireframeAdditiveLightParticles.material]
+shader="~res:/Materials/Shaders/DebugDraw/debugdrawadditivelightparticles"
+defines=
+
+[MATERIAL DebugDraw/WireframeMeshParticles.material]
+shader="~res:/Materials/Shaders/DebugDraw/debugdrawmeshparticles"
+defines=
+
+[MATERIAL Decal.material]
+shader=Default/materials
+defines=MATERIAL_TEXTURE,MATERIAL_DECAL
+preset=LightMap:MATERIAL_LIGHTMAP
+preset=HighlightAnimation:
+preset=AlphaTest:ALPHATEST
+preset=AlphaBlend:ALPHABLEND
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+
+[MATERIAL DeferredDecal.material]
+shader=Default/deferred-decal
+defines=[ BLENDING, 1 ],[ NORMALIZED_BLINN_PHONG, 1 ]
+preset=Additive:[ BLENDING, 3 ]
+preset=Multiplicative:[ BLENDING, 5 ]
+preset=Debug:[ BLENDING, 1 ],[ DECAL_DEBUG, 1 ]
+preset=DynamicDecalLayer:
+preset=ForceVegetationLayer:
+preset=CullFrontDepthGreater:
+preset=BlendWithConstAlpha:BLEND_WITH_CONST_ALPHA
+
+[MATERIAL Detail.material]
+shader=Default/materials
+defines=MATERIAL_TEXTURE,MATERIAL_DETAIL
+preset=LightMap:MATERIAL_LIGHTMAP
+preset=HighlightAnimation:
+preset=AlphaTest:ALPHATEST
+preset=AlphaBlend:ALPHABLEND
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL DetailAllQualities.material]
+shader=Default/materials
+defines=MATERIAL_TEXTURE
+preset=LightMap:MATERIAL_LIGHTMAP
+preset=HighlightAnimation:
+preset=AlphaTest:ALPHATEST
+preset=AlphaBlend:ALPHABLEND
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL Flora.material]
+shader=Default/flora
+defines=
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=AlphaTest:ALPHATEST
+preset=ForceDrawGBufferPass:
+preset=NoDepthTest:
+
+[MATERIAL GeoDecal.material]
+shader=Default/geo-decal
+defines=[ MATERIAL_TEXTURE, 1 ],[ ALPHABLEND, 1 ],[ BLENDING, 1 ]
+preset=Additive:[ BLENDING, 3 ]
+preset=Multiplicative:[ BLENDING, 5 ]
+preset=LodTransition:LOD_TRANSITION
+preset=AlphaTest:ALPHATEST
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL Grass.material]
+shader=Default/grass
+defines=
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=ForceDrawGBufferPass:
+preset=NoDepthTest:
+
+[MATERIAL Graybox.material]
+shader=Default/graybox
+defines=PBR_SHADING,MATERIAL_TEXTURE
+preset=DisableDepthWrite:
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL GrayboxLegacy.material]
+shader=Default/graybox-legacy
+defines=MATERIAL_TEXTURE,NORMALIZED_BLINN_PHONG
+preset=LightMap:MATERIAL_LIGHTMAP
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=NoDepthTest:
+
+[MATERIAL Highlighted.Alphablend.material]
+shader=Default/materials
+defines=MATERIAL_TEXTURE,ALPHABLEND
+
+[MATERIAL Landscape.Tilemask.Editor.material]
+shader=Landscape/tilemask-editor
+defines=
+
+[MATERIAL Landscape.Tool.material]
+shader=Landscape/landscape-editor
+defines=TILEMASK
+
+[MATERIAL PBR.material]
+shader=Default/pbr
+defines=PBR_SHADING,PBR_TEXTURE_SET,MATERIAL_TEXTURE
+preset=HighlightAnimation:
+preset=AlphaTest:ALPHATEST,ALPHATESTVALUE
+preset=Dissolve:DISSOLVE
+preset=AlphaBlend:ALPHABLEND
+preset=VertexColor:VERTEX_COLOR
+preset=VertexColorAfterShading:VERTEX_COLOR_AFTER_SHADING
+preset=ForceAfterOpaqueLayer:
+preset=ForceAlphaTestLayer:
+preset=ForceAfterDynamicDecalsLayer:
+preset=ForceTranclucentLayer:
+preset=ForceDrawGBufferPass:
+preset=DisableDepthWrite:
+preset=BlendWithConstAlpha:BLEND_WITH_CONST_ALPHA
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=LodTransition:LOD_TRANSITION
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DisableShadowTransition:
+preset=NoDepthTest:
+
+[MATERIAL PBRLandscape.material]
+shader=Landscape/tilemask
+defines=LANDSCAPE_PBR,LANDSCAPE_RELAXMAP,LANDSCAPE_HEIGHT_BLEND_ALLOWED
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL PBRSpeedTree.material]
+shader=Default/speedtree-materials
+defines=SPHERICAL_LIT,SPHERICAL_HARMONICS_9,PBR_SPEEDTREE
+preset=AlphaTest:ALPHATEST
+preset=AlphaBlend:ALPHABLEND
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=LodTransition:LOD_TRANSITION
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DisableShadowTransition:
+preset=NoDepthTest:
+
+[MATERIAL Particles/DistortionParticles.material]
+shader="~res:/Materials/Shaders/Default/distortion-particle"
+defines="ALPHABLEND"
+preset=ForegroundEffect:
+preset=DistortionEffect:
+
+[MATERIAL Particles/MeshParticles.material]
+shader="~res:/Materials/Shaders/Default/mesh-particle-materials"
+defines="ALPHABLEND"
+preset=Opaque:
+preset=ForegroundEffect:
+preset=DisableDepthWrite:
+preset=BlendWithConstAlpha:BLEND_WITH_CONST_ALPHA
+
+[MATERIAL Particles/Particles.material]
+shader="~res:/Materials/Shaders/Default/particle-materials"
+defines="ALPHABLEND"
+preset=WaterDeformation:
+preset=ForegroundEffect:
+preset=BlendWithConstAlpha:BLEND_WITH_CONST_ALPHA
+
+[MATERIAL Particles/ParticlesFrameBlend.material]
+shader="~res:/Materials/Shaders/Default/particle-materials"
+defines="ALPHABLEND","FRAME_BLEND"
+preset=WaterDeformation:
+preset=ForegroundEffect:
+
+[MATERIAL PostEffect.material]
+shader=post-effect
+defines=
+
+[MATERIAL Reference.material]
+shader=Default/materials
+defines=MATERIAL_TEXTURE,PIXEL_LIT,NORMALIZED_BLINN_PHONG
+
+[MATERIAL ShadowRect.material]
+shader=ShadowVolume/shadowrect
+defines=
+
+[MATERIAL ShadowVolume.material]
+shader=Default/materials
+defines=
+
+[MATERIAL Silhouette.material]
+shader=Silhouette/silhouette
+defines=
+
+[MATERIAL SimpleColor.material]
+shader=Default/simple-color
+defines=
+preset=AlphaBlend:ALPHABLEND
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=ReceivedShadowOnly:ALPHABLEND,SIMPLE_COLOR_RECEIVED_SHADOW_ONLY
+preset=NoDepthTest:
+
+[MATERIAL Skyobject.material]
+shader=Default/skyobject-materials
+defines=MATERIAL_TEXTURE
+preset=FlowMap:FLOWMAP
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL SpeedTree.SphericalLit.material]
+shader=Default/speedtree-materials
+defines=SPHERICAL_LIT
+preset=AlphaTest:ALPHATEST
+preset=AlphaBlend:ALPHABLEND
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=LodTransition:LOD_TRANSITION
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DisableShadowTransition:
+preset=NoDepthTest:
+
+[MATERIAL SpeedTree.material]
+shader=Default/speedtree-materials
+defines=
+preset=AlphaTest:ALPHATEST
+preset=AlphaBlend:ALPHABLEND
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=LodTransition:LOD_TRANSITION
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DisableShadowTransition:
+preset=NoDepthTest:
+
+[MATERIAL SphericalLit.material]
+shader=Default/spherical-lit-materials
+defines=MATERIAL_TEXTURE
+preset=VertexColor:VERTEX_COLOR
+preset=AlphaTest:ALPHATEST
+preset=AlphaBlend:ALPHABLEND
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=LodTransition:LOD_TRANSITION
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DisableShadowTransition:
+preset=NoDepthTest:
+
+[MATERIAL Surface.material]
+shader=Default/surface
+defines=PBR_SHADING,MATERIAL_TEXTURE
+preset=DisableDepthWrite:
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL SurfaceLegacy.material]
+shader=Default/surface-legacy
+defines=MATERIAL_TEXTURE
+preset=LightMap:MATERIAL_LIGHTMAP
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=NoDepthTest:
+
+[MATERIAL TextureLightmap.material]
+shader=Default/materials
+defines=MATERIAL_TEXTURE,MATERIAL_LIGHTMAP
+preset=DrawAfterStaticDecals:
+preset=HighlightAnimation:
+preset=AlphaTest:ALPHATEST
+preset=Dissolve:DISSOLVE
+preset=AlphaBlend:ALPHABLEND
+preset=VertexColor:VERTEX_COLOR
+preset=ReflectionMask:
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=LodTransition:LOD_TRANSITION
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DisableShadowTransition:
+preset=NoDepthTest:
+
+[MATERIAL Textured.material]
+shader=Default/materials
+defines=MATERIAL_TEXTURE
+preset=LightMap:MATERIAL_LIGHTMAP
+preset=HighlightAnimation:
+preset=AlphaTest:ALPHATEST
+preset=Dissolve:DISSOLVE
+preset=AlphaBlend:ALPHABLEND
+preset=VertexColor:VERTEX_COLOR
+preset=VertexColorAfterShading:VERTEX_COLOR
+preset=FlowMap:FLOWMAP
+preset=AlphaMask:ALPHA_MASK
+preset=DrawAfterStaticDecals:
+preset=Additive:ALPHABLEND,[ BLENDING, 2]
+preset=AlphaBlendAdditive:ALPHABLEND,[ BLENDING, 3]
+preset=ForceAfterDynamicDecalsLayer:
+preset=ForceTranclucentLayer:
+preset=DisableDepthWrite:
+preset=BlendWithConstAlpha:BLEND_WITH_CONST_ALPHA
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=LodTransition:LOD_TRANSITION
+preset=DisableShadow:
+preset=DisableShadowRuntimeOnly:
+preset=DisableShadowTransition:
+preset=NoDepthTest:
+
+[MATERIAL TileMask.Debug.material]
+shader=Landscape/tilemask
+defines=
+
+[MATERIAL TileMaskAllQualities.material]
+shader=Landscape/tilemask
+defines=
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=AlphaBlend:ALPHABLEND
+preset=NoDepthTest:
+
+[MATERIAL VertexColor.material]
+shader=Default/materials
+defines=VERTEX_COLOR
+preset=HighlightAnimation:
+preset=AlphaBlend:ALPHABLEND
+preset=NoDepthTest:
+preset=ForceAfterOpaqueLayer:
+preset=Armor:ALPHABLEND
+preset=SimpleColor:
+preset=DebugColorUnlit:DEBUG_UNLIT
+
+[MATERIAL WaterPerPixelCubemapAlphablend.material]
+shader=Default/water
+defines=PIXEL_LIT,FRESNEL_TO_ALPHA
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL WaterPerPixelRealReflectionsAlphablend.material]
+shader=Default/water
+defines=PIXEL_LIT,REAL_REFLECTION,FRESNEL_TO_ALPHA
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL WaterPerPixelRealReflectionsRefractions.material]
+shader=Default/water
+defines=PIXEL_LIT,REAL_REFLECTION,REAL_REFRACTION
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:
+
+[MATERIAL WaterPerVertexCubemap.material]
+shader=Default/water
+defines=
+preset=DebugColorUnlit:DEBUG_UNLIT
+preset=NoDepthTest:

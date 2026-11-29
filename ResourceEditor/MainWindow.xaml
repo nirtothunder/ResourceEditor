@@ -1,0 +1,91 @@
+<Window x:Class="ResourceEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Resource Editor" Width="1500" Height="900"
+        AllowDrop="True" Drop="Window_Drop"
+        PreviewKeyDown="Window_PreviewKeyDown" Closing="Window_Closing">
+    <DockPanel>
+        <Menu x:Name="MainMenu" DockPanel.Dock="Top"/>
+        <ToolBarTray x:Name="Toolbars" DockPanel.Dock="Top" IsLocked="False"/>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Ready"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftCol" Width="290" MinWidth="0"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition x:Name="RightCol" Width="360" MinWidth="0"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Scene Tree + Library -->
+            <Grid x:Name="LeftPanel" Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="5"/>
+                    <RowDefinition Height="220"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0">
+                    <DockPanel DockPanel.Dock="Top" Margin="6,4,6,2">
+                        <Button DockPanel.Dock="Right" ToolTip="Collapse All" Click="CollapseAll_Click" Margin="2,0,0,0" Padding="4,0,4,0" Content="⊟" FontSize="14"/>
+                        <Button DockPanel.Dock="Right" ToolTip="Expand All" Click="ExpandAll_Click" Padding="4,0,4,0" Content="⊞" FontSize="14"/>
+                        <TextBlock Text="Scene Tree" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <TreeView x:Name="SceneTree" BorderThickness="0" SelectedItemChanged="SceneTree_SelectedItemChanged"/>
+                </DockPanel>
+
+                <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+                <DockPanel Grid.Row="2">
+                    <TextBlock DockPanel.Dock="Top" Text="Library" FontWeight="Bold" Margin="6,4,6,2"/>
+                    <ContentControl x:Name="LibraryHost"/>
+                </DockPanel>
+            </Grid>
+
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"/>
+
+            <!-- Center: scene tabs -->
+            <Grid Grid.Column="2">
+                <TextBlock x:Name="EmptyHint" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Opacity="0.5" FontSize="16" TextAlignment="Center"
+                           Text="Open a scene: File → Open Scene...&#10;or drag an .sc2 file into the window"/>
+                <TabControl x:Name="SceneTabs" SelectionChanged="SceneTabs_SelectionChanged" Visibility="Collapsed"/>
+            </Grid>
+
+            <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch"/>
+
+            <!-- Right: Properties / Scene Info / editors -->
+            <TabControl x:Name="RightPanel" Grid.Column="4">
+                <TabItem Header="Properties">
+                    <ContentControl x:Name="PropsHost"/>
+                </TabItem>
+                <TabItem Header="Scene Info">
+                    <TextBox x:Name="InfoBox" IsReadOnly="True" BorderThickness="0" FontFamily="Consolas"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="8"/>
+                </TabItem>
+                <TabItem Header="Animation" x:Name="AnimationTab">
+                    <ContentControl x:Name="AnimHost"/>
+                </TabItem>
+                <TabItem Header="Materials" x:Name="MaterialsTab">
+                    <ContentControl x:Name="MaterialsHost"/>
+                </TabItem>
+                <TabItem Header="LOD Editor">
+                    <TextBlock Margin="12" Opacity="0.6" TextWrapping="Wrap" Text="LOD Editor - not implemented in the C# version yet."/>
+                </TabItem>
+                <TabItem Header="Particles">
+                    <TextBox x:Name="ParticlesBox" IsReadOnly="True" BorderThickness="0" FontFamily="Consolas"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="8"/>
+                </TabItem>
+                <TabItem Header="Landscape">
+                    <TextBlock Margin="12" Opacity="0.6" TextWrapping="Wrap" Text="Landscape Editor Controls - not implemented in the C# version yet."/>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>

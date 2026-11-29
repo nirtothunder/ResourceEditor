@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Optional Direct3D 11 renderer for Resource Editor (PBR, shadows, MSAA).
+    Build this project separately from the editor; the editor loads ResourceEditor.D3D.dll at run time
+    from its own folder or from a "gpu" sub-folder. If this project fails to build, the editor still works with its WPF view.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>ResourceEditor.D3D</RootNamespace>
+    <AssemblyName>ResourceEditor.D3D</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D11" Version="3.*" />
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.*" />
+    <PackageReference Include="Vortice.DXGI" Version="3.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ResourceEditor\ResourceEditor.csproj" />
+  </ItemGroup>
+
+  <!-- copy the renderer and its dependencies next to the editor ("gpu" sub-folder of its output) -->
+  <Target Name="CopyToEditor" AfterTargets="Build">
+    <ItemGroup>
+      <GpuFiles Include="$(OutDir)ResourceEditor.D3D.dll" />
+      <GpuFiles Include="$(OutDir)Vortice*.dll" />
+      <GpuFiles Include="$(OutDir)SharpGen*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(GpuFiles)" DestinationFolder="$(MSBuildProjectDirectory)\..\ResourceEditor\bin\$(Configuration)\net10.0-windows\gpu\" SkipUnchangedFiles="true" ContinueOnError="true" />
+  </Target>
+
+</Project>

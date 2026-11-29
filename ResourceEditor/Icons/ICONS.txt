@@ -1,0 +1,11 @@
+ICONS
+=====
+The icons of the program are PNG files in this folder (32x32, transparent background). They are copied next to the program
+(folder Icons). To replace an icon put a PNG with the same name there; no rebuild is needed.
+
+Toolbar / menu:  newscene openscene savescene save_as openproject savescenetofolder edit_undo edit_redo add_green remove
+                 modify_select modify_move modify_rotate modify_scale modify_placeonland modify_placeonobj modify_snaptoland
+                 modify_reset expand_all collapse_all materialeditor reloadtextures cubemap landscape landscapesettings
+                 heightmapeditor notpassableterrain rulertool customcolors object_select snapcamera camera armor textures
+                 shaded animation import export screenshot settings
+3D view icons:   ov_light ov_camera ov_effect ov_sound ov_slot
